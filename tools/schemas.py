@@ -16,5 +16,33 @@ TOOL_DECLARATIONS = types.Tool(
                 required=["query"]
             )
         ),
+        types.FunctionDeclaration(
+            name="read_file",
+            description="Read the contents of a local file",
+            parameters=types.Schema(
+                type=types.Type.OBJECT,
+                properties={
+                    "path": types.Schema(
+                        type=types.Type.STRING,
+                        description="Absolute or relative file path"
+                    )
+                },
+                required=["path"]
+            )
+        ),
+        types.FunctionDeclaration(
+            name="list_directory",
+            description="List files in a directory",
+            parameters=types.Schema(
+                type=types.Type.OBJECT,
+                properties={
+                    "path": types.Schema(
+                        type=types.Type.STRING,
+                        description="Directory path to list"
+                    )
+                },
+                required=["path"]
+            )
+        ),
     ]
 )

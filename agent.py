@@ -6,6 +6,7 @@ from tools.registry import TOOL_REGISTRY
 from tools.schemas import TOOL_DECLARATIONS
 
 load_dotenv()
+LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-2.5-flash-lite")
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 SYSTEM_PROMPT = """You are a personal research assistant.
@@ -36,11 +37,13 @@ def run_agent(user_input: str, contents: list = None) -> tuple[str, list]:
         print(f"  [iteration {iteration}, history length: {len(contents)}]")
 
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model = LLM_MODEL,
             contents=contents,
             config=GENERATE_CONFIG
         )
         candidate = response.candidates[0]
+        if candidate.content is None:
+            return "No response from model.", contents
         response_parts = list(candidate.content.parts)
 
         contents.append(candidate.content)
